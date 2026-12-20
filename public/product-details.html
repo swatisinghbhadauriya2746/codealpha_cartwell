@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Cartwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="margin-bottom:20px;font-size:0.88rem;color:var(--text-muted);" id="pdp-breadcrumb">
+        <a href="/index.html">Home</a> &middot; <a href="/products.html">Shop</a>
+      </nav>
+
+      <div id="pdp-container">
+        <div class="pdp-grid">
+          <div class="skeleton" style="height:420px;"></div>
+          <div class="skeleton" style="height:420px;"></div>
+        </div>
+      </div>
+
+      <section class="section" id="related-section" style="display:none;padding-bottom:0;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Related Products</h2>
+            <p class="section-sub">More items from this category.</p>
+          </div>
+        </div>
+        <div class="product-grid product-grid-4" id="related-products-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/product-details.js"></script>
+</body>
+</html>

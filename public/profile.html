@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Cartwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-head" style="flex-wrap:wrap;">
+        <div>
+          <h1 class="section-title">My Profile</h1>
+          <p class="section-sub">Manage your account details, saved delivery addresses, and security.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a href="/edit-profile.html" class="btn btn-primary btn-sm">Edit Profile &amp; Password</a>
+          <button type="button" id="profile-logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="profile-root">
+        <div class="skeleton" style="height:340px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

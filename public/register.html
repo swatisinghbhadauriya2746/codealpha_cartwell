@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — Cartwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=3" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <div class="auth-shell">
+      <div class="panel">
+        <h1 style="font-family:var(--font-display);font-size:1.5rem;margin:0 0 6px;">Create your account</h1>
+        <p style="color:var(--text-muted);margin:0 0 22px;font-size:0.92rem;">Register with your email or continue instantly with Google.</p>
+
+        <div id="auth-feedback"></div>
+
+        <form id="register-email-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="register-name">Full Name</label>
+            <input type="text" id="register-name" name="full_name" class="form-control" placeholder="Your full name" autocomplete="name" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="register-email">Email Address</label>
+            <input type="email" id="register-email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="register-password">Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="register-password" name="password" class="form-control" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required />
+              <button type="button" class="password-toggle-btn" data-toggle-password="register-password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="register-confirm-password">Confirm Password</label>
+            <div class="password-field-wrap">
+              <input type="password" id="register-confirm-password" name="confirm_password" class="form-control" placeholder="Re-enter your password" autocomplete="new-password" minlength="6" required />
+              <button type="button" class="password-toggle-btn" data-toggle-password="register-confirm-password" aria-label="Show confirm password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" id="email-register-btn" class="btn btn-primary btn-block">Create Account with Email</button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button type="button" id="google-signin-btn" class="btn btn-google btn-block">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div style="border-top:1px solid var(--border-color);margin-top:22px;padding-top:18px;text-align:center;font-size:0.9rem;color:var(--text-muted);">
+          Already have an account? <a href="/login.html" id="switch-to-login" style="color:var(--accent);font-weight:600;">Sign in</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/auth-pages.js"></script>
+</body>
+</html>
