@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Management — Cartwell Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="panel" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <form id="adm-prod-filter" style="display:flex;flex-wrap:wrap;gap:10px;flex:1;">
+              <input type="search" id="adm-prod-q" class="form-control" style="max-width:260px;" placeholder="Search name, brand, SKU..." />
+              <select id="adm-prod-cat" class="form-control" style="max-width:200px;">
+                <option value="">All Categories</option>
+              </select>
+              <select id="adm-prod-stock" class="form-control" style="max-width:170px;">
+                <option value="">All Stock</option>
+                <option value="low">Low Stock (&le; 10)</option>
+                <option value="out">Out of Stock</option>
+              </select>
+              <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+            </form>
+            <a href="/admin/add-product.html" class="btn btn-primary btn-sm">+ Add New Product</a>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:0;overflow:hidden;">
+          <div id="adm-products-table-wrap" class="table-wrap">
+            <div style="padding:24px;"><div class="skeleton" style="height:220px;"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin-products.js"></script>
+</body>
+</html>

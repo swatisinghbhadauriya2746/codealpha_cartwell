@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category Management — Cartwell Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="admin-grid-2" style="align-items:start;">
+          <section class="panel">
+            <h2 style="font-family:var(--font-display);font-size:1.1rem;margin:0 0 14px;" id="cat-form-title">Add New Category</h2>
+            <div id="cat-feedback"></div>
+            <form id="category-form">
+              <input type="hidden" id="cat-edit-id" value="" />
+              <div class="form-group">
+                <label class="form-label" for="cat-name">Category Name</label>
+                <input type="text" id="cat-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cat-desc">Description</label>
+                <textarea id="cat-desc" class="form-control" style="min-height:80px;"></textarea>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-primary btn-sm" id="cat-submit-btn">Save Category</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="cat-cancel-edit" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" style="padding:0;overflow:hidden;">
+            <div class="table-wrap" id="admin-categories-table">
+              <div style="padding:20px;"><div class="skeleton" style="height:200px;"></div></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin-categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartwell — Ethnic Wear, Streetwear, Home Decor &amp; Clean Beauty</title>
+  <meta name="description" content="Cartwell is a full-stack online store featuring women's ethnic sets and jackets, men's hoodies, shirts, jackets and shoes, accessories, home decor, skincare, and haircare." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preload" as="image" href="/images/hero-lifestyle.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=2" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-kicker">Curated Retail &middot; Free Shipping Over &#8377;999</div>
+            <h1 class="hero-title">Thoughtful essentials built for everyday living.</h1>
+            <p class="hero-desc">
+              Explore embroidered women&rsquo;s ethnic sets and jackets, heavyweight men&rsquo;s hoodies, shirts, footwear and accessories, plus artisanal home decor, skincare, and haircare &mdash; with Cash on Delivery across India.
+            </p>
+            <div class="hero-cta-row">
+              <a href="/products.html" class="btn btn-primary">Shop Now</a>
+              <a href="/products.html?offers=true" class="btn btn-secondary">Special Offers</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="/images/hero-lifestyle.jpg" alt="Cartwell curated collection featuring an embroidered Chanderi silk kurta set, camel linen jacket, white leather sneakers, fluted ceramic vase, and botanical hair and skin oils" referrerpolicy="no-referrer" data-fallback="1" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-sub">Seven departments stocked with verified, ready-to-ship inventory.</p>
+          </div>
+          <a href="/categories.html" class="btn btn-secondary btn-sm">View All Categories</a>
+        </div>
+        <div class="category-grid" id="home-categories-grid">
+          <div class="skeleton" style="height:210px;"></div>
+          <div class="skeleton" style="height:210px;"></div>
+          <div class="skeleton" style="height:210px;"></div>
+          <div class="skeleton" style="height:210px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" id="collection-heading">All Products</h2>
+            <p class="section-sub" id="home-collection-count">Live catalog fetched directly from our store inventory.</p>
+          </div>
+          <div class="tab-strip" role="tablist" aria-label="Product collections">
+            <button type="button" class="tab-btn active" data-collection="all" role="tab">All Products</button>
+            <button type="button" class="tab-btn" data-collection="featured" role="tab">Featured</button>
+            <button type="button" class="tab-btn" data-collection="trending" role="tab">Trending</button>
+            <button type="button" class="tab-btn" data-collection="bestseller" role="tab">Best Sellers</button>
+            <button type="button" class="tab-btn" data-collection="newest" role="tab">New Arrivals</button>
+            <button type="button" class="tab-btn" data-collection="offers" role="tab">Special Offers</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="home-products-grid">
+          <div class="skeleton" style="height:360px;"></div>
+          <div class="skeleton" style="height:360px;"></div>
+          <div class="skeleton" style="height:360px;"></div>
+        </div>
+
+        <div style="margin-top:28px;text-align:center;">
+          <a href="/products.html" class="btn btn-secondary">Browse Complete Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="benefits-strip">
+          <div class="benefit-card">
+            <h3>Cash on Delivery / Pay on Delivery</h3>
+            <p>Pay securely at your doorstep on every eligible order with transparent billing.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Free Shipping Above &#8377;999</h3>
+            <p>Complimentary standard delivery across serviceable PIN codes on orders &#8377;999+.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Real-Time Stock Sync</h3>
+            <p>Inventory reserves atomically at checkout so confirmed items are ready to ship.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>Easy Order Cancellation</h3>
+            <p>Cancel pending or processing orders directly from My Orders before dispatch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <h2 class="section-title" style="font-size:1.35rem;">Stay updated on restocks &amp; seasonal drops</h2>
+            <p class="section-sub">Receive concise product alerts and exclusive member discounts. No spam.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" name="email" id="newsletter-email" class="form-control" placeholder="you@example.com" required aria-label="Email address for newsletter" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/home.js?v=2"></script>
+</body>
+</html>

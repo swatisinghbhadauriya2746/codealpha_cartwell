@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Cartwell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container" style="max-width:960px;">
+      <div class="section-head">
+        <div>
+          <h1 class="section-title">Contact Us</h1>
+          <p class="section-sub">Questions about an order, product warranty, or bulk inquiry? Reach out below.</p>
+        </div>
+      </div>
+
+      <div class="form-row-2" style="align-items:start;">
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 16px;">Send a Message</h2>
+          <div id="contact-feedback"></div>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Your Name</label>
+              <input type="text" id="contact-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input type="email" id="contact-email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" class="form-control" required placeholder="Share details of your inquiry..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);font-size:1.15rem;margin:0 0 16px;">Customer Support Desk</h2>
+          <p style="color:var(--text-secondary);margin:0 0 18px;">
+            Our support team monitors incoming messages Monday through Saturday, 9:00 AM to 6:00 PM IST.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.92rem;">
+            <div>
+              <strong>Support Email</strong><br />
+              <span style="color:var(--text-secondary);">support@cartwell-retail.local</span>
+            </div>
+            <div>
+              <strong>Fulfillment Center</strong><br />
+              <span style="color:var(--text-secondary);">42 Indiranagar 100 Feet Road, Bengaluru 560038</span>
+            </div>
+            <div>
+              <strong>Order Support</strong><br />
+              <span style="color:var(--text-secondary);">Need to cancel an unshipped order? Visit <a href="/my-orders.html" style="color:var(--accent);">My Orders</a> anytime.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/js/contact.js"></script>
+</body>
+</html>

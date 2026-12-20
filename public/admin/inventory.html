@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Management — Cartwell Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="panel" style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="tab-strip">
+            <button type="button" class="tab-btn active" data-inv-filter="">All Inventory</button>
+            <button type="button" class="tab-btn" data-inv-filter="low">Low Stock (&le; 10)</button>
+            <button type="button" class="tab-btn" data-inv-filter="out">Out of Stock</button>
+          </div>
+          <span style="font-size:0.86rem;color:var(--text-muted);">Negative stock values are blocked on both client and server.</span>
+        </div>
+
+        <div class="panel" style="padding:0;overflow:hidden;">
+          <div class="table-wrap" id="adm-inventory-table-wrap">
+            <div style="padding:24px;"><div class="skeleton" style="height:220px;"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin-inventory.js"></script>
+</body>
+</html>

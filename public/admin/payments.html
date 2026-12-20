@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Management — Cartwell Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="kpi-grid" id="payment-kpi-grid">
+          <div class="kpi-card"><div class="skeleton" style="height:48px;"></div></div>
+          <div class="kpi-card"><div class="skeleton" style="height:48px;"></div></div>
+          <div class="kpi-card"><div class="skeleton" style="height:48px;"></div></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px;">
+          <form id="adm-pay-filter" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <input type="search" id="adm-pay-q" class="form-control" style="max-width:280px;" placeholder="Search txn ID, gateway ID, order #..." />
+            <select id="adm-pay-method" class="form-control" style="max-width:190px;">
+              <option value="">All Payment Methods</option>
+              <option value="UPI">UPI</option>
+              <option value="DEBIT_CARD">Debit Card</option>
+              <option value="CREDIT_CARD">Credit Card</option>
+              <option value="NET_BANKING">Net Banking</option>
+              <option value="WALLET">Digital Wallet</option>
+              <option value="COD">Cash on Delivery (COD)</option>
+              <option value="PAY_ON_DELIVERY">Pay on Delivery</option>
+            </select>
+            <select id="adm-pay-status" class="form-control" style="max-width:190px;">
+              <option value="">All Statuses</option>
+              <option value="SUCCESS">Success / Paid</option>
+              <option value="COD_PENDING">COD Pending</option>
+              <option value="CREATED">Created</option>
+              <option value="PENDING">Pending</option>
+              <option value="FAILED">Failed</option>
+              <option value="CANCELLED">Cancelled</option>
+              <option value="REFUNDED">Refunded</option>
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">Filter Transactions</button>
+          </form>
+        </div>
+
+        <div class="panel" style="padding:0;overflow:hidden;">
+          <div class="table-wrap" id="adm-payments-table-wrap">
+            <div style="padding:24px;"><div class="skeleton" style="height:220px;"></div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="refund-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="refund-modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 id="refund-modal-title" style="font-family:var(--font-display);font-size:1.1rem;margin:0;">Initiate Razorpay Refund</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-refund-modal">Close</button>
+      </div>
+      <div id="refund-modal-info" style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;"></div>
+      <div id="refund-modal-err"></div>
+      <form id="refund-form">
+        <input type="hidden" id="refund-payment-id" />
+        <div class="form-group">
+          <label for="refund-amount" class="form-label">Refund Amount (INR)</label>
+          <input type="number" id="refund-amount" class="form-control mono" min="1" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="refund-reason" class="form-label">Refund Reason</label>
+          <input type="text" id="refund-reason" class="form-control" placeholder="e.g. Customer cancellation or damaged item" maxlength="250" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="cancel-refund-btn">Cancel</button>
+          <button type="submit" class="btn btn-danger btn-sm" id="submit-refund-btn">Process Refund</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin-payments.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Product — Cartwell Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <div class="admin-main">
+      <header id="admin-topbar"></header>
+      <main class="admin-content">
+        <div class="panel" style="max-width:860px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h2 style="font-family:var(--font-display);font-size:1.2rem;margin:0;">Create Product</h2>
+            <a href="/admin/products.html" class="btn btn-secondary btn-sm">Back to Products</a>
+          </div>
+          <div id="prod-form-feedback"></div>
+          <form id="product-form" data-mode="add" enctype="multipart/form-data">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="p-name">Product Name</label>
+                <input type="text" id="p-name" name="name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-brand">Brand</label>
+                <input type="text" id="p-brand" name="brand" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="p-sku">SKU</label>
+                <input type="text" id="p-sku" name="sku" class="form-control mono" required placeholder="CW-ELEC-901" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-cat">Category</label>
+                <select id="p-cat" name="category_id" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-rating">Rating (0–5)</label>
+                <input type="number" id="p-rating" name="rating" class="form-control mono" min="0" max="5" step="0.1" value="4.6" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label" for="p-price">Regular Price (&#8377;)</label>
+                <input type="number" id="p-price" name="price" class="form-control mono" min="1" step="0.01" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-discount">Discount Price (optional)</label>
+                <input type="number" id="p-discount" name="discount_price" class="form-control mono" min="0" step="0.01" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-stock">Stock Quantity</label>
+                <input type="number" id="p-stock" name="stock_quantity" class="form-control mono" min="0" required value="20" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="p-desc">Description</label>
+              <textarea id="p-desc" name="description" class="form-control" required></textarea>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="p-file">Upload Product Image (JPG/PNG/WEBP, max 2MB)</label>
+                <input type="file" id="p-file" name="image_file" class="form-control" accept="image/jpeg,image/png,image/webp" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-img-url">Or Existing Image Path</label>
+                <input type="text" id="p-img-url" name="image_url" class="form-control" placeholder="/images/products/fallback-product.jpg" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="p-specs">Specifications (JSON object, optional)</label>
+              <textarea id="p-specs" name="specifications" class="form-control mono" style="min-height:80px;" placeholder='{"Material": "Anodized Aluminum", "Warranty": "1 Year"}'></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:18px;margin-bottom:22px;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="p-featured" name="is_featured" /> Featured
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="p-trending" name="is_trending" /> Trending
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="p-bestseller" name="is_bestseller" /> Best Seller
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin-products.js"></script>
+</body>
+</html>
