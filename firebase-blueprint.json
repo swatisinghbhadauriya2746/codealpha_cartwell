@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Privileged administrator marker document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII public/role metadata for a registered user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "full_name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "is_active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "full_name", "role", "is_active", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII contact information (email and phone) accessible only to owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 25 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved customer delivery address.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "full_name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "address_line": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pin_code": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "is_default": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "label", "full_name", "phone", "address_line", "city", "state", "pin_code", "is_default", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product department category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "image_url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "image_url", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with pricing, inventory, and photography.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "price": { "type": "number" },
+        "discount_price": { "type": "number" },
+        "category_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category_name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category_slug": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "image_url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "gallery_images": { "type": "array" },
+        "stock_quantity": { "type": "integer" },
+        "rating": { "type": "number" },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "specifications": { "type": "object" },
+        "is_featured": { "type": "boolean" },
+        "is_trending": { "type": "boolean" },
+        "is_bestseller": { "type": "boolean" },
+        "is_active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "slug", "description", "price", "category_id", "category_name", "category_slug",
+        "image_url", "gallery_images", "stock_quantity", "rating", "brand", "sku",
+        "is_featured", "is_trending", "is_bestseller", "is_active", "createdAt", "updatedAt"
+      ]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped to user.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "product_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "product_id", "quantity", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist item scoped to user.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "product_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user_id", "product_id", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with shipping details and payment status.",
+      "type": "object",
+      "properties": {
+        "order_number": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customer_name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customer_email": { "type": "string", "format": "email", "maxLength": 200 },
+        "customer_phone": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "shipping_address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pin_code": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "payment_method": { "type": "string", "enum": ["COD", "PAY_ON_DELIVERY"] },
+        "payment_submethod": { "type": "string", "maxLength": 60 },
+        "payment_status": { "type": "string", "enum": ["COD_PENDING", "UNPAID", "PAID", "SUCCESS", "CANCELLED", "REFUNDED"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "subtotal": { "type": "number" },
+        "discount_amount": { "type": "number" },
+        "shipping_charge": { "type": "number" },
+        "total_amount": { "type": "number" },
+        "item_count": { "type": "integer" },
+        "summary_text": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "order_number", "user_id", "customer_name", "customer_email", "customer_phone",
+        "shipping_address", "city", "state", "pin_code", "payment_method", "payment_status",
+        "status", "subtotal", "discount_amount", "shipping_charge", "total_amount",
+        "item_count", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a parent order.",
+      "type": "object",
+      "properties": {
+        "order_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "product_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "product_name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "product_image": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "unit_price": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order_id", "user_id", "product_id", "product_name", "product_image", "unit_price", "quantity", "subtotal", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment ledger record linked to an order.",
+      "type": "object",
+      "properties": {
+        "order_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "order_number": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "user_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customer_name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customer_email": { "type": "string", "format": "email", "maxLength": 200 },
+        "payment_gateway": { "type": "string", "enum": ["OFFLINE"] },
+        "payment_method": { "type": "string", "enum": ["COD", "PAY_ON_DELIVERY"] },
+        "payment_submethod": { "type": "string", "maxLength": 60 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "payment_status": { "type": "string", "enum": ["COD_PENDING", "UNPAID", "SUCCESS", "CANCELLED", "REFUNDED"] },
+        "transaction_reference": { "type": "string", "minLength": 4, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "order_id", "order_number", "user_id", "customer_name", "customer_email",
+        "payment_gateway", "payment_method", "amount", "currency", "payment_status",
+        "transaction_reference", "createdAt", "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry message submitted via the contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "user_id": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter subscription email record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Administrator role registry keyed by Firebase Auth UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public/non-PII customer profile metadata."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly isolated PII contact data for each user."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Saved customer delivery addresses."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Storefront product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Storefront product catalog documents."
+    },
+    "/users/{userId}/cart/{productId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Per-user persisted shopping cart items."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Per-user persisted wishlist items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items belonging to a specific order."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment ledger records linked to orders."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscriber emails."
+    }
+  }
+}

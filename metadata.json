@@ -1,0 +1,8 @@
+{
+  "name": "Remix ShopEase",
+  "description": "ShopEase — Complete Full Stack E-commerce Web Application with customer storefront and admin management console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
